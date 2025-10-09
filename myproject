@@ -1,0 +1,32 @@
+// IntelliDrop - Simple Smart Irrigation System
+// Components: Soil moisture sensor + Relay + Arduino
+
+int soilPin = A0;      // Soil moisture sensor connected to A0
+int relayPin = 8;      // Relay module connected to D8
+int moistureValue = 0; // Variable to store sensor value
+int threshold = 400;   // Adjust this value after testing your sensor
+
+void setup() {
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, LOW);  // Pump OFF initially
+  Serial.begin(9600);
+  Serial.println("IntelliDrop - Smart Irrigation Started");
+}
+
+void loop() {
+  moistureValue = analogRead(soilPin);   // Read moisture sensor value
+  Serial.print("Soil Moisture: ");
+  Serial.println(moistureValue);
+
+  // When soil is dry (value > threshold), turn ON the pump
+  if (moistureValue > threshold) {
+    digitalWrite(relayPin, HIGH);   // Pump ON
+    Serial.println("Soil is Dry → Pump ON");
+  } 
+  else {
+    digitalWrite(relayPin, LOW);    // Pump OFF
+    Serial.println("Soil is Wet → Pump OFF");
+  }
+
+  delay(2000); // Wait 2 seconds before next reading
+}
